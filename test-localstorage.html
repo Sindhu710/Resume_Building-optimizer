@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LocalStorage Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .test-section {
+            margin-bottom: 30px;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        button {
+            padding: 10px 15px;
+            background-color: #4a90e2;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-right: 10px;
+        }
+        button:hover {
+            background-color: #357abd;
+        }
+        pre {
+            background-color: #f5f5f5;
+            padding: 10px;
+            border-radius: 5px;
+            overflow-x: auto;
+        }
+        .result {
+            margin-top: 10px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <h1>LocalStorage Test</h1>
+    
+    <div class="test-section">
+        <h2>Test 1: Basic LocalStorage Operations</h2>
+        <button id="test-set">Set Item</button>
+        <button id="test-get">Get Item</button>
+        <button id="test-remove">Remove Item</button>
+        <button id="test-clear">Clear All</button>
+        <div class="result" id="test1-result"></div>
+    </div>
+    
+    <div class="test-section">
+        <h2>Test 2: JSON Operations</h2>
+        <button id="test-json-set">Set JSON</button>
+        <button id="test-json-get">Get JSON</button>
+        <div class="result" id="test2-result"></div>
+    </div>
+    
+    <div class="test-section">
+        <h2>Test 3: User Registration Simulation</h2>
+        <button id="test-register">Register User</button>
+        <button id="test-check-user">Check User</button>
+        <div class="result" id="test3-result"></div>
+    </div>
+    
+    <div class="test-section">
+        <h2>Current LocalStorage Contents</h2>
+        <button id="show-all">Show All Items</button>
+        <pre id="all-items"></pre>
+    </div>
+    
+    <script>
+        // Test 1: Basic LocalStorage Operations
+        document.getElementById('test-set').addEventListener('click', function() {
+            try {
+                localStorage.setItem('test-key', 'test-value');
+                document.getElementById('test1-result').textContent = 'Item set successfully';
+                document.getElementById('test1-result').style.color = 'green';
+            } catch (error) {
+                document.getElementById('test1-result').textContent = 'Error: ' + error.message;
+                document.getElementById('test1-result').style.color = 'red';
+            }
+        });
+        
+        document.getElementById('test-get').addEventListener('click', function() {
+            try {
+                const value = localStorage.getItem('test-key');
+                document.getElementById('test1-result').textContent = 'Retrieved value: ' + value;
+                document.getElementById('test1-result').style.color = 'green';
+            } catch (error) {
+                document.getElementById('test1-result').textContent = 'Error: ' + error.message;
+                document.getElementById('test1-result').style.color = 'red';
+            }
+        });
+        
+        document.getElementById('test-remove').addEventListener('click', function() {
+            try {
+                localStorage.removeItem('test-key');
+                document.getElementById('test1-result').textContent = 'Item removed successfully';
+                document.getElementById('test1-result').style.color = 'green';
+            } catch (error) {
+                document.getElementById('test1-result').textContent = 'Error: ' + error.message;
+                document.getElementById('test1-result').style.color = 'red';
+            }
+        });
+        
+        document.getElementById('test-clear').addEventListener('click', function() {
+            try {
+                localStorage.clear();
+                document.getElementById('test1-result').textContent = 'All items cleared successfully';
+                document.getElementById('test1-result').style.color = 'green';
+            } catch (error) {
+                document.getElementById('test1-result').textContent = 'Error: ' + error.message;
+                document.getElementById('test1-result').style.color = 'red';
+            }
+        });
+        
+        // Test 2: JSON Operations
+        document.getElementById('test-json-set').addEventListener('click', function() {
+            try {
+                const testObj = { name: 'Test User', email: 'test@example.com', isLoggedIn: true };
+                localStorage.setItem('test-user', JSON.stringify(testObj));
+                document.getElementById('test2-result').textContent = 'JSON object set successfully';
+                document.getElementById('test2-result').style.color = 'green';
+            } catch (error) {
+                document.getElementById('test2-result').textContent = 'Error: ' + error.message;
+                document.getElementById('test2-result').style.color = 'red';
+            }
+        });
+        
+        document.getElementById('test-json-get').addEventListener('click', function() {
+            try {
+                const userStr = localStorage.getItem('test-user');
+                const user = JSON.parse(userStr);
+                document.getElementById('test2-result').textContent = 'Retrieved user: ' + JSON.stringify(user);
+                document.getElementById('test2-result').style.color = 'green';
+            } catch (error) {
+                document.getElementById('test2-result').textContent = 'Error: ' + error.message;
+                document.getElementById('test2-result').style.color = 'red';
+            }
+        });
+        
+        // Test 3: User Registration Simulation
+        document.getElementById('test-register').addEventListener('click', function() {
+            try {
+                // Get existing users
+                let users = [];
+                const storedUsers = localStorage.getItem('users');
+                if (storedUsers) {
+                    users = JSON.parse(storedUsers);
+                }
+                
+                // Create new user
+                const newUser = {
+                    name: 'Test User',
+                    email: 'test@example.com',
+                    password: 'password123',
+                    createdAt: new Date().toISOString()
+                };
+                
+                // Add to users array
+                users.push(newUser);
+                
+                // Save to localStorage
+                localStorage.setItem('users', JSON.stringify(users));
+                
+                // Set current user
+                const currentUser = {
+                    name: newUser.name,
+                    email: newUser.email,
+                    isLoggedIn: true
+                };
+                
+                localStorage.setItem('currentUser', JSON.stringify(currentUser));
+                
+                document.getElementById('test3-result').textContent = 'User registered successfully';
+                document.getElementById('test3-result').style.color = 'green';
+            } catch (error) {
+                document.getElementById('test3-result').textContent = 'Error: ' + error.message;
+                document.getElementById('test3-result').style.color = 'red';
+            }
+        });
+        
+        document.getElementById('test-check-user').addEventListener('click', function() {
+            try {
+                const currentUserStr = localStorage.getItem('currentUser');
+                const currentUser = JSON.parse(currentUserStr);
+                
+                const usersStr = localStorage.getItem('users');
+                const users = JSON.parse(usersStr);
+                
+                document.getElementById('test3-result').innerHTML = 
+                    'Current User: ' + JSON.stringify(currentUser) + '<br>' +
+                    'Users in database: ' + users.length;
+                document.getElementById('test3-result').style.color = 'green';
+            } catch (error) {
+                document.getElementById('test3-result').textContent = 'Error: ' + error.message;
+                document.getElementById('test3-result').style.color = 'red';
+            }
+        });
+        
+        // Show all items in localStorage
+        document.getElementById('show-all').addEventListener('click', function() {
+            try {
+                let allItems = {};
+                for (let i = 0; i < localStorage.length; i++) {
+                    const key = localStorage.key(i);
+                    const value = localStorage.getItem(key);
+                    try {
+                        // Try to parse as JSON
+                        allItems[key] = JSON.parse(value);
+                    } catch (e) {
+                        // If not JSON, use as is
+                        allItems[key] = value;
+                    }
+                }
+                document.getElementById('all-items').textContent = JSON.stringify(allItems, null, 2);
+            } catch (error) {
+                document.getElementById('all-items').textContent = 'Error: ' + error.message;
+            }
+        });
+    </script>
+</body>
+</html> 

@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CAREER CRAFT - Resume Builder</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <h1>CAREER CRAFT</h1>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="#best-fit">Best Fit</a></li>
+                <li><a href="#ats-score">ATS Score</a></li>
+                <li><a href="#skill-boost">Skill Boost</a></li>
+                <li><a href="#templates">Templates</a></li>
+                <li id="auth-links">
+                    <a href="login.html" class="login-btn"><i class="fas fa-user"></i></a>
+                    <a href="register.html" class="register-btn">Register</a>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <h1>CAREER CRAFT</h1>
+            <h2>Boost Skills</h2>
+            <h3>Enhance your Resume</h3>
+            <a href="#templates" class="cta-button">Get Started</a>
+        </section>
+
+        <section id="templates" class="templates">
+            <h2>Professional Templates</h2>
+            <div class="template-grid">
+                <div class="template-card">
+                    <img src="template1.svg" alt="Modern Template" class="template-preview">
+                    <h3>Modern</h3>
+                    <p>Clean and contemporary design</p>
+                    <button class="use-template" onclick="selectTemplate('template1')">Use Template</button>
+                </div>
+                <div class="template-card">
+                    <img src="template2.svg" alt="Professional Template" class="template-preview">
+                    <h3>Professional</h3>
+                    <p>Classic and formal layout</p>
+                    <button class="use-template" onclick="selectTemplate('template2')">Use Template</button>
+                </div>
+                <div class="template-card">
+                    <img src="template3.svg" alt="Creative Template" class="template-preview">
+                    <h3>Creative</h3>
+                    <p>Stand out with unique design</p>
+                    <button class="use-template" onclick="selectTemplate('template3')">Use Template</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skill Boost Section -->
+        <section id="skill-boost" class="skill-boost-section">
+            <h2>Skill Boost</h2>
+            <p>Find the right certifications for your desired job role</p>
+            
+            <div class="job-selector">
+                <label for="job-title-select">Select Job Title:</label>
+                <select id="job-title-select" class="job-dropdown">
+                    <option value="">Choose a job title...</option>
+                </select>
+            </div>
+
+            <div class="job-details-container">
+                <div class="certifications-container">
+                    <h3>Recommended Certifications</h3>
+                    <div id="certifications-list" class="certifications-list">
+                        <!-- Certifications will be displayed here -->
+                        <p>Select a job title to see recommended certifications.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ATS Score Section -->
+        <section id="ats-score" class="ats-score-section">
+            <h2>ATS Score</h2>
+            <p>Check how well your resume will perform with Applicant Tracking Systems</p>
+            
+            <div class="ats-score-container">
+                <div class="ats-score">
+                    <div class="score-circle">
+                        <span id="ats-score-value">0%</span>
+                        <span class="score-label">ATS Score</span>
+                    </div>
+                    <div class="score-details">
+                        <p>Enter your skills below to calculate your ATS score.</p>
+                        <div class="score-tips">
+                            <h4>Tips to improve your score:</h4>
+                            <ul id="ats-tips-list">
+                                <li>Use industry-standard terminology</li>
+                                <li>Include specific skills mentioned in job descriptions</li>
+                                <li>Quantify your achievements with numbers</li>
+                                <li>Tailor your resume to each job application</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="ats-input-container">
+                    <h3>Enter Your Skills</h3>
+                    <p>Separate skills with commas (e.g., leadership, communication, project management)</p>
+                    <textarea id="ats-skills-input" rows="4" placeholder="Enter your skills here..."></textarea>
+                    <button id="calculate-ats-score" class="calculate-btn">Calculate ATS Score</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Best Fit Section -->
+        <section id="best-fit" class="best-fit-section">
+            <div class="container">
+                <h2>Find Your Best Fit</h2>
+                <p>Upload your resume or enter your skills to find matching job opportunities</p>
+                
+                <div class="input-methods">
+                    <div class="method-tabs">
+                        <button class="method-tab active">
+                            <i class="fas fa-upload"></i>
+                            Upload Resume
+                        </button>
+                        <button class="method-tab">
+                            <i class="fas fa-keyboard"></i>
+                            Enter Skills
+                        </button>
+                    </div>
+
+                    <div class="upload-area">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <p>Drag and drop your resume here</p>
+                        <span>or</span>
+                        <button class="browse-btn">Browse Files</button>
+                        <input type="file" id="file-input" accept=".pdf,.doc,.docx" hidden>
+                    </div>
+
+                    <div class="file-info" style="display: none;">
+                        <i class="fas fa-file-pdf"></i>
+                        <p></p>
+                        <button class="remove-file">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+
+                    <div class="skills-input-container" style="display: none;">
+                        <textarea id="skills-input" placeholder="Enter your skills separated by commas (e.g., JavaScript, React, Node.js)"></textarea>
+                    </div>
+
+                    <button class="find-matches-btn">
+                        <i class="fas fa-search"></i>
+                        Job Recommendations
+                    </button>
+                </div>
+
+                <div class="results-container" style="display: none;">
+                    <div class="results-header">
+                        Found <span class="results-count">0</span> job recommendations
+                    </div>
+                    <div class="job-matches">
+                        <!-- Job cards will be dynamically added here -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Template Editor Modal -->
+        <div id="template-modal" class="modal">
+            <div class="modal-content">
+                <span class="close-modal">&times;</span>
+                <h2>Edit Your Resume</h2>
+                <div class="editor-container">
+                    <div class="template-preview-container">
+                        <div id="selected-template" class="selected-template"></div>
+                    </div>
+                    <div class="form-container">
+                        <form id="resume-form">
+                            <div class="form-section">
+                                <h3>Personal Information</h3>
+                                <div class="form-group">
+                                    <label for="full-name">Full Name</label>
+                                    <input type="text" id="full-name" placeholder="John Doe">
+                                </div>
+                                <div class="form-group">
+                                    <label for="email">Email</label>
+                                    <input type="email" id="email" placeholder="john.doe@email.com">
+                                </div>
+                                <div class="form-group">
+                                    <label for="phone">Phone</label>
+                                    <input type="tel" id="phone" placeholder="(123) 456-7890">
+                                </div>
+                            </div>
+                            
+                            <div class="form-section">
+                                <h3>Professional Summary</h3>
+                                <div class="form-group">
+                                    <textarea id="summary" rows="4" placeholder="Write a brief summary of your professional background and career objectives"></textarea>
+                                </div>
+                            </div>
+                            
+                            <div class="form-section">
+                                <h3>Experience</h3>
+                                <div id="experience-container">
+                                    <div class="experience-entry">
+                                        <div class="form-group">
+                                            <label for="job-title">Job Title</label>
+                                            <input type="text" id="job-title" placeholder="Software Engineer">
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="company">Company</label>
+                                            <input type="text" id="company" placeholder="Tech Company Inc.">
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="duration">Duration</label>
+                                            <input type="text" id="duration" placeholder="Jan 2020 - Present">
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="responsibilities">Responsibilities</label>
+                                            <textarea id="responsibilities" rows="3" placeholder="Describe your key responsibilities and achievements"></textarea>
+                                        </div>
+                                    </div>
+                                </div>
+                                <button type="button" class="add-entry-btn" onclick="addExperienceEntry()">Add Another Experience</button>
+                            </div>
+                            
+                            <div class="form-section">
+                                <h3>Education</h3>
+                                <div id="education-container">
+                                    <div class="education-entry">
+                                        <div class="form-group">
+                                            <label for="degree">Degree</label>
+                                            <input type="text" id="degree" placeholder="Bachelor of Science in Computer Science">
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="school">School</label>
+                                            <input type="text" id="school" placeholder="University of Technology">
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="grad-year">Graduation Year</label>
+                                            <input type="text" id="grad-year" placeholder="2020">
+                                        </div>
+                                    </div>
+                                </div>
+                                <button type="button" class="add-entry-btn" onclick="addEducationEntry()">Add Another Education</button>
+                            </div>
+                            
+                            <div class="form-section">
+                                <h3>Skills</h3>
+                                <div class="form-group">
+                                    <textarea id="skills" rows="3" placeholder="List your key skills (e.g., JavaScript, Project Management, Communication)"></textarea>
+                                </div>
+                            </div>
+                            
+                            <div class="form-actions">
+                                <button type="button" class="preview-btn" onclick="previewResume()">Preview Resume</button>
+                                <button type="button" class="download-btn" onclick="downloadResume()">Download PDF</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+
+    <footer>
+        <p>&copy; 2025 CAREER CRAFT. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="resume-functions.js"></script>
+    <script src="skill-boost.js"></script>
+    <script src="ats-score.js"></script>
+    <script src="best-fit.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('DOM Content Loaded in index.html');
+            
+            // Check if user is logged in
+            const currentUserStr = localStorage.getItem('currentUser');
+            console.log('Current user from localStorage:', currentUserStr);
+            
+            let currentUser = null;
+            if (currentUserStr) {
+                try {
+                    currentUser = JSON.parse(currentUserStr);
+                    console.log('Parsed current user:', currentUser);
+                } catch (error) {
+                    console.error('Error parsing currentUser:', error);
+                }
+            }
+            
+            const authLinks = document.getElementById('auth-links');
+            console.log('Auth links element:', authLinks);
+            
+            if (currentUser && currentUser.isLoggedIn) {
+                console.log('User is logged in, updating UI');
+                // User is logged in, update UI
+                authLinks.innerHTML = `
+                    <span class="user-name">Welcome, ${currentUser.name}</span>
+                    <a href="#" class="logout-btn" id="logout-btn">Logout</a>
+                `;
+                
+                // Add logout functionality
+                document.getElementById('logout-btn').addEventListener('click', function(e) {
+                    e.preventDefault();
+                    console.log('Logout button clicked');
+                    localStorage.removeItem('currentUser');
+                    window.location.reload();
+                });
+            } else {
+                console.log('User is not logged in, showing login/register links');
+                // User is not logged in, show login/register links
+                authLinks.innerHTML = `
+                    <a href="login.html" class="login-btn"><i class="fas fa-user"></i></a>
+                    <a href="register.html" class="register-btn">Register</a>
+                `;
+            }
+        });
+    </script>
+</body>
+</html>

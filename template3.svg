@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="800" height="1000" xmlns="http://www.w3.org/2000/svg">
+    <!-- Background -->
+    <rect width="800" height="1000" fill="#ffffff"/>
+    
+    <!-- Creative header -->
+    <rect width="800" height="200" fill="#3498db"/>
+    
+    <!-- Name with creative style -->
+    <text x="50" y="100" font-family="Arial" font-size="45" font-weight="bold" fill="#ffffff">
+        JOHN DOE
+    </text>
+    
+    <!-- Title -->
+    <text x="50" y="150" font-family="Arial" font-size="25" font-style="italic" fill="#ffffff">
+        Professional Resume
+    </text>
+    
+    <!-- Contact Info -->
+    <text x="50" y="250" font-family="Arial" font-size="20" fill="#2c3e50">
+        Email: john.doe@email.com
+    </text>
+    <text x="50" y="280" font-family="Arial" font-size="20" fill="#2c3e50">
+        Phone: (123) 456-7890
+    </text>
+    
+    <!-- Sections with creative styling -->
+    <text x="50" y="350" font-family="Arial" font-size="25" font-weight="bold" fill="#3498db">
+        PROFESSIONAL SUMMARY
+    </text>
+    <text x="50" y="550" font-family="Arial" font-size="25" font-weight="bold" fill="#3498db">
+        EXPERIENCE
+    </text>
+    <text x="50" y="750" font-family="Arial" font-size="25" font-weight="bold" fill="#3498db">
+        EDUCATION
+    </text>
+    <text x="50" y="950" font-family="Arial" font-size="25" font-weight="bold" fill="#3498db">
+        SKILLS
+    </text>
+</svg> 
